@@ -2,11 +2,6 @@
 
 <div align="center">
 
-<!--
-  ✦ HEADER (paling atas) — assets/header.gif dibuat dari Mikasa.gif:
-      Windows: klik dua kali make-header.bat   |   atau: python scripts/make_header.py
-  (file bawaan hanyalah placeholder tipis; akan tertimpa hasil script)
--->
 <img src="assets/header.gif" width="100%" alt="Candra — header banner" />
 
 <img src="assets/hero.svg" width="100%" alt="CANDRA ✦ — Informatics Student · Science &amp; Technology Researcher · Building AI from Indonesia for the World · Per Aspera Ad Astra" />
@@ -37,7 +32,7 @@
 <div align="center">
 
 <img src="assets/title-whoami.svg" width="100%" alt="Whoami" />
-<img src="assets/terminal.svg" width="100%" alt="Terminal session — whoami: candra, informatics student, AI builder, security learner. Mission: Building AI from Indonesia for the World. Status: exploring science and technology research, mastering penetration testing, open to open source collaboration." />
+<img src="assets/terminal.svg" width="100%" alt="Terminal session — whoami: candra, informatics student, AI builder, security learner. Mission: Building systems for the World. Status: exploring science and technology research, mastering penetration testing, open to open source collaboration." />
 
 </div>
 
@@ -47,7 +42,7 @@
 <br/>
 
 - **Who** — Informatics student, science & technology researcher
-- **Mission** — Building AI from Indonesia for the World
+- **Mission** — Building systems for the World
 - **Focus** — AI · Back-End · Open Source · Cyber Security
 - **Exploring** — Science & Technology Research
 - **Mastering** — Penetration Testing
@@ -90,14 +85,10 @@
 
 <img src="assets/title-featured.svg" width="100%" alt="Featured" />
 
-<a href="https://github.com/CANDRA2006/sentrix" title="sentrix — HTTP security header inspector">
-  <img src="https://github-readme-stats-eight-theta.vercel.app/api/pin/?username=CANDRA2006&repo=sentrix&bg_color=0a0a0a&title_color=D4AF37&text_color=EDEDED&icon_color=F5D06F&border_color=D4AF37&border_radius=14" alt="sentrix — command-line tool that inspects a URL's HTTP security headers" />
-</a>
-
 </div>
 
 <details>
-<summary><b>✦ Open the Vault — repos I study &amp; fork</b></summary>
+<summary><b>✦ Open the Vault — repos I study, fork &amp; build</b></summary>
 
 <br/>
 
@@ -107,6 +98,7 @@
 | 🧠 | [**DeepLearning-500-questions**](https://github.com/CANDRA2006/DeepLearning-500-questions) | ~500 Q&A across probability, linear algebra, ML, deep learning and computer vision |
 | 🎓 | [**coding-interview-university**](https://github.com/CANDRA2006/coding-interview-university) | A complete computer-science study plan for becoming a software engineer |
 | 🤖 | [**agency-agents**](https://github.com/CANDRA2006/agency-agents) | A collection of specialized AI agents, each with its own personality and process |
+| 👀 | [**sentrix**](https://github.com/CANDRA2006/sentrix) |Security reconnaissance and exposure intelligence CLI. Understand the surface. Verify the risk. Secure the system. |
 
 </details>
 
@@ -151,15 +143,6 @@
 
 </div>
 
-<!--
-  TROPHIES (nonaktif): instance publik github-profile-trophy.vercel.app sering kena rate limit GitHub API,
-  jadi gambarnya kosong. Deploy sendiri ryo-ma/github-profile-trophy ke Vercel (set env PAT_1),
-  lalu ganti YOUR-DEPLOY di bawah dan hapus tanda komentar ini.
-
-<div align="center">
-<img src="https://YOUR-DEPLOY.vercel.app/?username=candra2006&theme=matrix&no-frame=true&no-bg=true&margin-w=14&row=1&column=7" alt="Trophies" />
-</div>
--->
 
 <br/>
 
