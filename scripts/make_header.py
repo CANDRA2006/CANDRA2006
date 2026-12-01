@@ -4,11 +4,14 @@
 Cara pakai (cukup butuh Python + Pillow):
 
     pip install pillow
-    python scripts/make_header.py Mikasa.gif                  # hasil: assets/header.gif
-    python scripts/make_header.py Mikasa.gif --preview        # intip dulu area crop-nya (header_preview.png)
-    python scripts/make_header.py Mikasa.gif --focus-y 0.3    # geser crop ke atas (0 = atas, 1 = bawah)
-    python scripts/make_header.py Mikasa.gif --ratio 4:1      # lebih tipis (default 3:1)
-    python scripts/make_header.py Mikasa.gif --max-mb 8       # boleh lebih besar = lebih tajam
+    python scripts/make_header.py                  # otomatis pakai Mikasa.gif di folder utama -> assets/header.gif
+    python scripts/make_header.py --preview        # intip dulu area crop-nya (header_preview.png)
+    python scripts/make_header.py --focus-y 0.3    # geser crop ke atas (0 = atas, 1 = bawah)
+    python scripts/make_header.py --ratio 4:1      # lebih tipis (default 3:1)
+    python scripts/make_header.py --max-mb 8       # boleh lebih besar = lebih tajam
+    python scripts/make_header.py path/lain.gif    # kalau nama/lokasinya beda
+
+Windows: klik dua kali make-header.bat  (Mac/Linux: ./make-header.sh) — sama saja, tanpa ngetik apa-apa.
 
 Yang dilakukan script ini:
   1. crop GIF ke rasio persegi panjang lebar (default 3:1) di sekitar titik fokus yang kamu pilih,
@@ -31,7 +34,8 @@ except ImportError:  # pragma: no cover
     sys.exit("Pillow belum terpasang. Jalankan:  pip install pillow")
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_OUT = HERE.parent / "assets" / "header.gif"
+ROOT = HERE.parent
+DEFAULT_OUT = ROOT / "assets" / "header.gif"
 MIN_MS = 20  # browser menganggap delay < 20 ms sebagai 100 ms, jadi jangan lebih cepat dari ini
 
 # (skala lebar, ambil tiap-N frame, jumlah warna) — dicoba berurutan dari yang paling tajam
@@ -40,6 +44,22 @@ LADDER = [
     (0.90, 1, 128), (0.90, 2, 128), (0.80, 2, 96), (0.70, 2, 96),
     (0.70, 3, 64), (0.60, 3, 64), (0.50, 3, 48), (0.40, 4, 32),
 ]
+
+
+def find_source(arg):
+    """Tanpa argumen: cari Mikasa.gif di folder utama (sejajar README.md) atau folder kerja."""
+    if arg is not None:
+        return arg
+    for base in (ROOT, Path.cwd()):
+        for name in ("Mikasa.gif", "mikasa.gif", "MIKASA.gif"):
+            if (base / name).exists():
+                return base / name
+    gifs = [p for p in ROOT.iterdir() if p.is_file() and p.suffix.lower() == ".gif"]
+    if len(gifs) == 1:
+        print(f"(memakai {gifs[0].name} — satu-satunya GIF di folder utama)")
+        return gifs[0]
+    sys.exit("Mikasa.gif tidak ketemu. Taruh di folder utama (sejajar README.md), atau tulis path-nya:\n"
+             "    python scripts/make_header.py path/ke/Mikasa.gif")
 
 
 def parse_ratio(s: str) -> float:
@@ -182,7 +202,7 @@ def make_preview(src: Path, box, out_png: Path):
 def main():
     ap = argparse.ArgumentParser(description="GIF besar -> header README persegi panjang yang ringan",
                                  formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    ap.add_argument("src", type=Path, help="GIF sumber, mis. Mikasa.gif")
+    ap.add_argument("src", type=Path, nargs="?", default=None, help="GIF sumber (kosong = Mikasa.gif di folder utama)")
     ap.add_argument("-o", "--out", type=Path, default=DEFAULT_OUT, help="file hasil")
     ap.add_argument("--ratio", default="3:1", help="rasio lebar:tinggi header")
     ap.add_argument("--width", type=int, default=0, help="lebar hasil (px). 0 = otomatis, maks 1000")
@@ -195,6 +215,7 @@ def main():
     ap.add_argument("--preview", action="store_true", help="hanya buat header_preview.png (tampilan crop), tanpa encode")
     a = ap.parse_args()
 
+    a.src = find_source(a.src)
     if not a.src.exists():
         sys.exit(f"File tidak ditemukan: {a.src}")
     ratio = parse_ratio(a.ratio)
@@ -228,7 +249,8 @@ def main():
     print(f"\nSelesai dalam {time.time() - t0:.0f} dtk: {a.out}  ({len(data) / 1e6:.2f} MB, {label})")
     if not ok:
         print("Catatan: masih di atas batas. Coba --ratio 4:1, --width 800, atau --zoom 1.3 (lebih sedikit piksel).")
-    print("Tinggal commit file itu; README sudah memakainya (assets/header.gif).")
+    print("README sudah memakai file itu di baris paling atas. Tinggal commit & push assets/header.gif.")
+    print("(Jangan commit Mikasa.gif aslinya yang besar — .gitignore sudah mengabaikannya.)")
 
 
 if __name__ == "__main__":

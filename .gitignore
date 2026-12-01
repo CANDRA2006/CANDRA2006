@@ -1,0 +1,9 @@
+# GIF mentah yang besar jangan sampai ke-commit (GitHub menolak file > 100 MB)
+*.gif
+!assets/*.gif
+
+# file bantu lokal
+header_preview.png
+preview/
+__pycache__/
+*.pyc

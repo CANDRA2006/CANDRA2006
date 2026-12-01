@@ -3,8 +3,8 @@
 <div align="center">
 
 <!--
-  ✦ HEADER — assets/header.gif dibuat dari Mikasa.gif:
-      python scripts/make_header.py Mikasa.gif
+  ✦ HEADER (paling atas) — assets/header.gif dibuat dari Mikasa.gif:
+      Windows: klik dua kali make-header.bat   |   atau: python scripts/make_header.py
   (file bawaan hanyalah placeholder tipis; akan tertimpa hasil script)
 -->
 <img src="assets/header.gif" width="100%" alt="Candra — header banner" />
