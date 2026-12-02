@@ -111,8 +111,8 @@
 <img src="assets/title-stats.svg" width="100%" alt="Statistics" />
 
 <a href="https://github.com/candra2006">
-  <img height="180" src="https://github-readme-stats-eight-theta.vercel.app/api?username=candra2006&show_icons=true&include_all_commits=true&count_private=true&hide_border=false&border_radius=14&bg_color=0a0a0a&title_color=D4AF37&text_color=EDEDED&icon_color=F5D06F&border_color=D4AF37&ring_color=D4AF37" alt="GitHub Stats" />
-  <img height="180" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=candra2006&layout=compact&langs_count=8&hide_border=false&border_radius=14&bg_color=0a0a0a&title_color=D4AF37&text_color=EDEDED&border_color=D4AF37" alt="Top Languages" />
+  <img src="assets/stats-card.svg" width="48%" alt="GitHub stats" />
+  <img src="assets/langs-card.svg" width="48%" alt="Top languages" />
 </a>
 
 <br/>
