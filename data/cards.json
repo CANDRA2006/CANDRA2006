@@ -1,1 +1,52 @@
-{"updated":"2026-12-01","stats":{"stars":null,"repos":null,"followers":null,"contributions":4580,"streak":14,"longest":92},"langs":[],"pins":[{"name":"sentrix","description":"A command-line tool that inspects a URL's HTTP security headers and reports structured, evidence-based findings.","language":"Python","stars":null,"forks":null}]}
+{
+  "updated": "2026-12-02",
+  "stats": {
+    "stars": 32,
+    "repos": 90,
+    "followers": 64,
+    "contributions": 4701,
+    "streak": 16,
+    "longest": 92
+  },
+  "langs": [
+    [
+      "Jupyter Notebook",
+      68.63355461491543,
+      null
+    ],
+    [
+      "Blade",
+      10.716899586967914,
+      null
+    ],
+    [
+      "PHP",
+      8.267651003521634,
+      null
+    ],
+    [
+      "TypeScript",
+      4.819701301132367,
+      null
+    ],
+    [
+      "Python",
+      2.656859013350688,
+      null
+    ],
+    [
+      "C++",
+      1.5015980135103641,
+      null
+    ]
+  ],
+  "pins": [
+    {
+      "name": "sentrix",
+      "description": "SENTRIX is a command-line tool that inspects the HTTP security headers of a URL and turns what it finds into structured, evidence-based findings",
+      "language": "Python",
+      "stars": 2,
+      "forks": 0
+    }
+  ]
+}
