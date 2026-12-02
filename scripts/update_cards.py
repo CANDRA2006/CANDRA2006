@@ -49,21 +49,41 @@ def streaks(days: list[tuple[str, int]], today: str):
     return cur, longest
 
 
+def repo_list(user: str):
+    """Repo milik user. Dengan token pribadi (STATS_TOKEN) ikut repo privat; tanpa itu hanya yang publik."""
+    for base in ("/user/repos?affiliation=owner&visibility=all", f"/users/{user}/repos?type=owner"):
+        try:
+            out, page = [], 1
+            while True:
+                chunk = api(f"{base}&per_page=100&page={page}")
+                out += chunk
+                if len(chunk) < 100:
+                    break
+                page += 1
+            if base.startswith("/user/") and out and out[0]["owner"]["login"].lower() != user.lower():
+                continue
+            return out, base.startswith("/user/")
+        except Exception as e:
+            print("  daftar repo gagal untuk", base.split("?")[0], "-", e)
+    raise RuntimeError("tidak bisa membaca daftar repo")
+
+
 def fetch(user: str, old: dict) -> dict:
     out = json.loads(json.dumps(old))
     u = api(f"/users/{user}")
-    repos = api(f"/users/{user}/repos?per_page=100&type=owner&sort=updated")
+    repos, private_ok = repo_list(user)
     own = [r for r in repos if not r["fork"]]
-    out["stats"].update(repos=u["public_repos"], followers=u["followers"], stars=sum(r["stargazers_count"] for r in own))
+    out["stats"].update(repos=len(repos) if private_ok else u["public_repos"], followers=u["followers"],
+                        stars=sum(r["stargazers_count"] for r in own))
     langs: dict[str, int] = {}
     for r in own:
         try:
-            for k, v in api(f"/repos/{user}/{r['name']}/languages").items():
+            for k, v in api(f"/repos/{r['full_name']}/languages").items():
                 langs[k] = langs.get(k, 0) + v
         except Exception as e:  # satu repo gagal jangan matikan semuanya
             print("  bahasa dilewati:", r["name"], e)
     tot = sum(langs.values()) or 1
-    out["langs"] = [[k, v * 100 / tot, None] for k, v in sorted(langs.items(), key=lambda kv: -kv[1])[:6]]
+    out["langs"] = [[k, v * 100 / tot, None] for k, v in sorted(langs.items(), key=lambda kv: -kv[1])[:8]]
     by = {r["name"].lower(): r for r in repos}
     out["pins"] = []
     for name in CFG["pins"]:
@@ -74,16 +94,21 @@ def fetch(user: str, old: dict) -> dict:
         else:
             out["pins"] += [p for p in old["pins"] if p["name"].lower() == name.lower()]
     if TOKEN:
-        q = {"query": 'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions '
+        q = {"query": 'query($u:String!){user(login:$u){pullRequests{totalCount} merged:pullRequests(states:MERGED){totalCount} '
+                      'issues{totalCount} contributionsCollection{contributionCalendar{totalContributions '
                       'weeks{contributionDays{date contributionCount}}}}}}', "variables": {"u": user}}
         try:
-            cal = api("/graphql", q)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+            usr = api("/graphql", q)["data"]["user"]
+            out["stats"].update(prs=usr["pullRequests"]["totalCount"], merged=usr["merged"]["totalCount"],
+                                issues=usr["issues"]["totalCount"])
+            cal = usr["contributionsCollection"]["contributionCalendar"]
             days = [(d["date"], d["contributionCount"]) for w in cal["weeks"] for d in w["contributionDays"]]
             cur, lon = streaks(days, dt.date.today().isoformat())
             out["stats"].update(contributions=cal["totalContributions"], streak=cur,
                                 longest=max(lon, old["stats"].get("longest") or 0))
         except Exception as e:
-            print("  kontribusi dilewati:", e)
+            print("  PR/kontribusi dilewati:", e)
+    print("  repo privat ikut dihitung:", private_ok)
     return out
 
 
