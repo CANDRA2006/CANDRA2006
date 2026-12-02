@@ -4,7 +4,7 @@
 
 <img src="assets/header.gif" width="100%" alt="Candra — header banner" />
 
-<img src="assets/hero.svg" width="100%" alt="CANDRA ✦ — Informatics Student · Science &amp; Technology Researcher · Building AI from Indonesia for the World · Per Aspera Ad Astra" />
+<img src="assets/hero.svg" width="100%" alt="CANDRA ✦ — Informatics Student · Science &amp; Technology Researcher · Building systmes from Indonesia for the World · Per Aspera Ad Astra" />
 
 <img src="assets/badges.svg" width="100%" alt="AI Enthusiast · Back-End · Open Source · Cyber Security 🇮🇩" />
 
